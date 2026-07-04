@@ -53,3 +53,13 @@ dotnet run --no-launch-profile --project ConfigurationReader.Admin --urls http:/
 ```
 
 Adres: `http://localhost:5062`
+
+## WPF Client
+
+ConfigurationReader kutuphanesini kullanan masaustu istemcisini calistirmak icin:
+
+```bash
+dotnet run --project ConfigurationReader.WpfClient
+```
+
+Ekranda `ApplicationName`, PostgreSQL connection string ve okunacak key/type listesi girilir. `Connect` ile kutuphane initialize edilir, `Refresh Values` ile listedeki degerler `GetValue<T>` uzerinden okunur.
