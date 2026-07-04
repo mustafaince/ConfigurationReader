@@ -2,7 +2,13 @@ using ConfigurationReaderAdmin.Data;
 using ConfigurationReaderAdmin.Services;
 using Npgsql;
 
-var builder = WebApplication.CreateBuilder(args);
+var contentRoot = ResolveContentRoot();
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = contentRoot,
+    WebRootPath = Path.Combine(contentRoot, "wwwroot")
+});
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
@@ -18,15 +24,12 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -38,3 +41,21 @@ app.MapControllerRoute(
     pattern: "{controller=Configurations}/{action=Index}/{id?}");
 
 app.Run();
+
+static string ResolveContentRoot()
+{
+    var baseDirectory = new DirectoryInfo(AppContext.BaseDirectory);
+
+    for (var directory = baseDirectory; directory is not null; directory = directory.Parent)
+    {
+        var hasProjectFile = File.Exists(Path.Combine(directory.FullName, "ConfigurationReader.Admin.csproj"));
+        var hasWebRoot = Directory.Exists(Path.Combine(directory.FullName, "wwwroot"));
+
+        if (hasProjectFile && hasWebRoot)
+        {
+            return directory.FullName;
+        }
+    }
+
+    return AppContext.BaseDirectory;
+}

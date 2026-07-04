@@ -15,6 +15,9 @@ CREATE INDEX IF NOT EXISTS ix_configurations_application_active
 INSERT INTO configurations (name, type, value, is_active, application_name)
 VALUES
     ('SiteName', 'string', 'soty.io', TRUE, 'SERVICE-A'),
+	('SiteName', 'string', 'sotyB.io', TRUE, 'SERVICE-B'),
     ('IsBasketEnabled', 'bool', '1', TRUE, 'SERVICE-B'),
+	('TestConfig', 'double', '1.23', TRUE, 'SERVICE-A'),
+	('TestConfig2', 'double', '4.56', TRUE, 'SERVICE-B'),
     ('MaxItemCount', 'int', '50', FALSE, 'SERVICE-A')
 ON CONFLICT (application_name, name) DO NOTHING;
