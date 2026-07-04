@@ -23,6 +23,25 @@ Docker ile PostgreSQL ve RabbitMQ'yu birlikte baslatmak icin:
 docker compose up -d
 ```
 
+Eski Docker Compose kurulumlarinda:
+
+```bash
+docker-compose up -d
+```
+
+Bu komut PostgreSQL, RabbitMQ ve Admin MVC uygulamasini birlikte baslatir. Admin arayuzu:
+
+```text
+http://localhost:5062
+```
+
+RabbitMQ management arayuzu:
+
+```text
+http://localhost:15672
+guest / guest
+```
+
 Varsayilan PostgreSQL connection string:
 
 ```text
@@ -53,6 +72,8 @@ dotnet run --no-launch-profile --project ConfigurationReader.Admin --urls http:/
 ```
 
 Adres: `http://localhost:5062`
+
+Not: WPF client bir masaustu uygulamasidir; Docker Compose ile calistirilmaz. Windows uzerinde `dotnet run --project ConfigurationReader.WpfClient` veya uretilen exe ile calistirilir.
 
 ## WPF Client
 
