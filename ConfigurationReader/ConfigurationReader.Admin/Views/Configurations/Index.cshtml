@@ -1,0 +1,131 @@
+@model ConfigurationsIndexViewModel
+@{
+    ViewData["Title"] = "Configurations";
+}
+
+<section class="admin-shell">
+    <div class="toolbar">
+        <div>
+            <h1>Configurations</h1>
+            <p>Manage application scoped runtime settings.</p>
+        </div>
+        <div class="search-box">
+            <label for="nameFilter">Filter by name</label>
+            <input id="nameFilter" class="form-control" type="search" placeholder="SiteName" autocomplete="off" />
+        </div>
+    </div>
+
+    @if (TempData["StatusMessage"] is string statusMessage)
+    {
+        <div class="alert alert-success" role="status">@statusMessage</div>
+    }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">@errorMessage</div>
+    }
+
+    <details class="create-panel" open>
+        <summary>New configuration</summary>
+        <form asp-controller="Configurations" asp-action="Create" method="post" class="config-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div>
+                <label asp-for="NewConfiguration.ApplicationName"></label>
+                <input asp-for="NewConfiguration.ApplicationName" class="form-control" placeholder="SERVICE-A" />
+                <span asp-validation-for="NewConfiguration.ApplicationName" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="NewConfiguration.Name"></label>
+                <input asp-for="NewConfiguration.Name" class="form-control" placeholder="SiteName" />
+                <span asp-validation-for="NewConfiguration.Name" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="NewConfiguration.Type"></label>
+                <select asp-for="NewConfiguration.Type" class="form-select">
+                    @foreach (var type in Model.SupportedTypes)
+                    {
+                        <option value="@type">@type</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label asp-for="NewConfiguration.Value"></label>
+                <input asp-for="NewConfiguration.Value" class="form-control" placeholder="soty.io" />
+                <span asp-validation-for="NewConfiguration.Value" class="text-danger"></span>
+            </div>
+            <label class="switch-row">
+                <input asp-for="NewConfiguration.IsActive" />
+                <span>Active</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Create</button>
+        </form>
+    </details>
+
+    <div class="table-wrap">
+        <table class="table align-middle" id="configTable">
+            <thead>
+                <tr>
+                    <th>Application</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Active</th>
+                    <th>Updated</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr data-name="@item.Name">
+                        <td>
+                            <input form="edit-@item.Id" name="ApplicationName" class="form-control" value="@item.ApplicationName" />
+                        </td>
+                        <td>
+                            <input form="edit-@item.Id" name="Name" class="form-control" value="@item.Name" />
+                        </td>
+                        <td>
+                            <select form="edit-@item.Id" name="Type" class="form-select">
+                                @foreach (var type in Model.SupportedTypes)
+                                {
+                                    <option value="@type" selected="@(string.Equals(type, item.Type, StringComparison.OrdinalIgnoreCase))">@type</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input form="edit-@item.Id" name="Value" class="form-control" value="@item.Value" />
+                        </td>
+                        <td>
+                            <input form="edit-@item.Id" class="form-check-input" type="checkbox" name="IsActive" value="true" checked="@item.IsActive" />
+                            <input form="edit-@item.Id" type="hidden" name="IsActive" value="false" />
+                        </td>
+                        <td class="updated-cell">@item.UpdatedAtDisplay</td>
+                        <td class="action-cell">
+                            <form id="edit-@item.Id" asp-controller="Configurations" asp-action="Update" method="post">
+                                <input type="hidden" name="Id" value="@item.Id" />
+                                <input type="hidden" name="UpdatedAtToken" value="@item.UpdatedAtToken" />
+                                <button class="btn btn-outline-primary btn-sm" type="submit">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const filter = document.getElementById('nameFilter');
+        const rows = Array.from(document.querySelectorAll('#configTable tbody tr'));
+
+        filter.addEventListener('input', () => {
+            const value = filter.value.trim().toLowerCase();
+            for (const row of rows) {
+                const name = row.dataset.name.toLowerCase();
+                row.hidden = value.length > 0 && !name.includes(value);
+            }
+        });
+    </script>
+}

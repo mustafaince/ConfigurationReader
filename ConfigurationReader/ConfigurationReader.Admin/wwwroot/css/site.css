@@ -1,0 +1,133 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #f6f7f9;
+  color: #17202a;
+}
+
+.admin-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.toolbar {
+  align-items: end;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.toolbar h1 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.toolbar p {
+  color: #5d6d7e;
+  margin: .25rem 0 0;
+}
+
+.search-box {
+  min-width: 260px;
+}
+
+.search-box label,
+.config-form label {
+  color: #34495e;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+.create-panel,
+.table-wrap {
+  background: #fff;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+}
+
+.create-panel {
+  padding: 1rem;
+}
+
+.create-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.config-form {
+  align-items: end;
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: 1fr 1fr 160px 1fr auto auto;
+}
+
+.switch-row {
+  align-items: center;
+  display: flex;
+  gap: .5rem;
+  min-height: 38px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  margin: 0;
+}
+
+.table th {
+  color: #34495e;
+  font-size: .82rem;
+  text-transform: uppercase;
+}
+
+.table td {
+  min-width: 140px;
+}
+
+.updated-cell {
+  color: #5d6d7e;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+
+.action-cell {
+  min-width: 96px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-box {
+    min-width: 0;
+  }
+
+  .config-form {
+    grid-template-columns: 1fr;
+  }
+}

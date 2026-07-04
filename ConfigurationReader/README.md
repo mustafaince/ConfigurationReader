@@ -43,3 +43,13 @@ Admin/web API tarafinda bir konfigurasyon degistiginde ilgili servis cache'inin 
 using var publisher = new RabbitMqConfigurationChangePublisher();
 publisher.Publish("SERVICE-A", "SiteName");
 ```
+
+## Admin MVC UI
+
+Konfigurasyonlari listelemek, isim ile client-side filtrelemek, yeni kayit eklemek ve kayit guncellemek icin:
+
+```bash
+dotnet run --no-launch-profile --project ConfigurationReader.Admin --urls http://localhost:5062
+```
+
+Adres: `http://localhost:5062`
