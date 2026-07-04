@@ -1,0 +1,45 @@
+# ConfigurationReader
+
+.NET 8 ConfigurationReader kutuphanesi PostgreSQL uzerindeki aktif konfigurasyonlari uygulama bazinda cache'ler ve `GetValue<T>(key)` ile tipli olarak okur.
+
+## Kullanim
+
+```csharp
+var reader = new ConfigurationReader.ConfigurationReader(
+    applicationName: "SERVICE-A",
+    connectionString: "Host=localhost;Port=5432;Database=configurations;Username=postgres;Password=postgres",
+    refreshTimerIntervalInMs: 30000);
+
+var siteName = reader.GetValue<string>("SiteName");
+```
+
+## PostgreSQL
+
+Tablo ve ornek kayitlar icin `database/schema.sql` dosyasini calistir.
+
+Docker ile PostgreSQL ve RabbitMQ'yu birlikte baslatmak icin:
+
+```bash
+docker compose up -d
+```
+
+Varsayilan PostgreSQL connection string:
+
+```text
+Host=localhost;Port=5432;Database=configurations;Username=postgres;Password=postgres
+```
+
+## RabbitMQ
+
+Constructor dokumandaki 3 parametre ile kalir. RabbitMQ ayarlari environment variable ile verilir:
+
+- `CONFIGURATION_READER_RABBITMQ_URI`: varsayilan `amqp://guest:guest@localhost:5672/`
+- `CONFIGURATION_READER_RABBITMQ_EXCHANGE`: varsayilan `configuration-reader.changes`
+- `CONFIGURATION_READER_RABBITMQ_ENABLED`: `false` verilirse subscriber kapatilir
+
+Admin/web API tarafinda bir konfigurasyon degistiginde ilgili servis cache'inin hemen yenilenmesi icin:
+
+```csharp
+using var publisher = new RabbitMqConfigurationChangePublisher();
+publisher.Publish("SERVICE-A", "SiteName");
+```
